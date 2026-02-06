@@ -94,6 +94,12 @@ export default function AdminPanel() {
     setStatus('Links in die Zwischenablage kopiert.');
   }
 
+  function copySharedLink() {
+    if (!baseUrl) return;
+    navigator.clipboard.writeText(`${baseUrl}/play`);
+    setStatus('Shared Link (/play) kopiert.');
+  }
+
   return (
     <main className="min-h-screen px-6 py-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
@@ -172,6 +178,21 @@ export default function AdminPanel() {
         </div>
 
         <div className="card animate-fade-up animate-fade-delay-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-2xl tracking-[0.08em] text-white">Shared Link</h2>
+              <p className="text-sm text-steel-400">Ein Link fuer alle Teilnehmer (auto Token).</p>
+            </div>
+            <button type="button" className="btn-secondary" onClick={copySharedLink}>
+              /play kopieren
+            </button>
+          </div>
+          <div className="mt-3 rounded-2xl border border-white/10 bg-turf-900/80 px-4 py-3 font-mono text-sm text-white">
+            {baseUrl ? `${baseUrl}/play` : '/play'}
+          </div>
+        </div>
+
+        <div className="card animate-fade-up animate-fade-delay-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl tracking-[0.08em] text-white">Token Links</h2>
