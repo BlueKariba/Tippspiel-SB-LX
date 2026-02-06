@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply min-h-screen text-steel-300;
+  background-color: #06130d;
+  background-image:
+    radial-gradient(circle at top, rgba(37, 92, 67, 0.55), transparent 55%),
+    radial-gradient(circle at 20% 0%, rgba(246, 209, 97, 0.12), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 70px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
+}
+
+::selection {
+  background: #f6d161;
+  color: #0b1f17;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-turf-900/70 px-4 py-3 text-sm text-white outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/10 bg-turf-900/70 p-6 shadow-card backdrop-blur-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-turf-900/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-gold-300;
+  }
+
+  .tab {
+    @apply rounded-full border border-white/10 px-5 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-steel-300 transition;
+  }
+
+  .tab-active {
+    @apply border-gold-400 bg-gold-500/15 text-gold-300 shadow-glow;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-turf-900 shadow-glow transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-steel-300 transition hover:border-gold-400 hover:text-white;
+  }
+
+  .stat-chip {
+    @apply rounded-full border border-white/10 bg-turf-900/80 px-3 py-1 text-[0.65rem] uppercase tracking-[0.25em] text-steel-400;
+  }
+
+  .icon-badge {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gold-300;
+  }
+}
+
+.scoreboard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(6, 19, 13, 0.95), rgba(15, 44, 33, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px -40px rgba(5, 20, 12, 0.7);
+  border-radius: 28px;
+}
+
+.scoreboard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 0%, rgba(246, 209, 97, 0.18), transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.scoreboard::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.team-card {
+  @apply flex flex-col gap-2 rounded-2xl border border-white/10 bg-turf-900/80 p-4 text-left shadow-lg;
+}
+
+.team-card .team-tag {
+  @apply text-[0.65rem] uppercase tracking-[0.3em] text-steel-400;
+}
+
+.team-card .team-name {
+  @apply text-lg font-semibold text-white;
+}
+
+.team-card .team-record {
+  @apply text-xs text-steel-400;
+}
+
+.stadium-light {
+  position: absolute;
+  top: -60px;
+  right: 18%;
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 70%);
+  filter: blur(8px);
+  animation: sweep 6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-20px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(12px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-20px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-fade-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-fade-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.animate-pulse-line {
+  animation: pulse-line 2.5s ease-in-out infinite;
+}
