@@ -84,12 +84,17 @@ export default function HomePage() {
               Zum Tippschein
             </button>
           </form>
-          <p className="relative z-10 mt-4 text-xs text-steel-500">
-            Admin?{' '}
-            <Link className="text-gold-300 hover:text-gold-200" href="/admin">
-              Zum Admin-Panel
+          <div className="relative z-10 mt-4 flex flex-wrap items-center gap-4">
+            <Link href="/play" className="btn-secondary">
+              Ein Link für alle
             </Link>
-          </p>
+            <p className="text-xs text-steel-500">
+              Admin?{' '}
+              <Link className="text-gold-300 hover:text-gold-200" href="/admin">
+                Zum Admin-Panel
+              </Link>
+            </p>
+          </div>
         </section>
 
         <section className="grid gap-6 md:grid-cols-2">
@@ -102,8 +107,8 @@ export default function HomePage() {
             </div>
             <ul className="mt-4 space-y-3 text-sm text-steel-300">
               <li>1. Jeder Teilnehmer bekommt einen persönlichen Token-Link.</li>
-              <li>2. Name + 7 Kategorien ausfüllen (jeweils genau 1 Auswahl).</li>
-              <li>3. Nach Abgabe ist der Tippschein gesperrt (read-only).</li>
+              <li>2. Alternativ: ein Link für alle, der automatisch Tokens erzeugt.</li>
+              <li>3. Name + 7 Kategorien ausfüllen (jeweils genau 1 Auswahl).</li>
               <li>4. In der Gesamtübersicht siehst du alle Tipps live.</li>
             </ul>
           </div>

@@ -10,6 +10,7 @@ Komplett deploybares Tippspiel fuer die Super Bowl LX Watchparty (8. Februar 202
 - Tabs: Tippen / Gesamtuebersicht (Live-Refetch)
 - Admin-Panel mit Token-Generator, CSV-Export, Reset
 - Single-use Tokens: 409 bei erneutem Submit
+- Optional: Ein Link fuer alle (`/play`), der automatisch Tokens erzeugt
 
 ## Wichtige Eckdaten (hardcoded)
 
@@ -51,6 +52,16 @@ npm run seed
 
 **Hinweis:** SQLite auf Vercel liegt in `/tmp` (ephemeral). Fuer eine Watchparty reicht das oft, fuer Persistenz besser eine externe DB.
 Das Projekt erstellt die Tabellen automatisch beim ersten Request (kein manuelles `migrate deploy` noetig).
+
+## Ein Link fuer alle (Shared Link)
+
+Statt einzelner Tokens kannst du einfach diesen Link teilen:
+
+```
+https://<dein-deploy>.vercel.app/play
+```
+
+Der `/play` Link erzeugt automatisch einen frischen Token fuer jeden Besucher und leitet ihn direkt zum Tippschein weiter.
 
 ## Admin API
 
