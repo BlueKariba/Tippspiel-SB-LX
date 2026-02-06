@@ -1,5 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 
+const fallbackUrl = process.env.NODE_ENV === 'production'
+  ? 'file:/tmp/superbowl-watchparty.db'
+  : 'file:./dev.db';
+
+if (!process.env.DATABASE_URL || !process.env.DATABASE_URL.startsWith('file:')) {
+  process.env.DATABASE_URL = fallbackUrl;
+}
+
 declare global {
   // eslint-disable-next-line no-var
   var prisma: PrismaClient | undefined;
