@@ -32,6 +32,14 @@ type TabKey = 'pick' | 'overview';
 type Toast = { type: 'success' | 'error'; message: string } | null;
 
 type SortKey = 'newest' | 'name';
+type PickKey =
+  | 'winnerPick'
+  | 'ouPick'
+  | 'mvpPick'
+  | 'receivingYardsPick'
+  | 'rushingYardsPick'
+  | 'badBunnyPick'
+  | 'patriotsLoveReasonPick';
 
 export default function SubmissionForm({ initialSubmission, initialSubmissions }: Props) {
   const router = useRouter();
@@ -391,6 +399,41 @@ function Overview({
   sort: SortKey;
   setSort: (value: SortKey) => void;
 }) {
+  const total = submissions.length;
+  const counts = useMemo(() => {
+    const keys: PickKey[] = [
+      'winnerPick',
+      'ouPick',
+      'mvpPick',
+      'receivingYardsPick',
+      'rushingYardsPick',
+      'badBunnyPick',
+      'patriotsLoveReasonPick'
+    ];
+    const result = {} as Record<PickKey, Map<string, number>>;
+    for (const key of keys) {
+      result[key] = new Map<string, number>();
+    }
+    for (const submission of submissions) {
+      for (const key of keys) {
+        const value = submission[key];
+        const map = result[key];
+        map.set(value, (map.get(value) ?? 0) + 1);
+      }
+    }
+    return result;
+  }, [submissions]);
+
+  const groups: { label: string; key: PickKey; options: string[] }[] = [
+    { label: 'Super Bowl Sieger', key: 'winnerPick', options: OPTIONS.winner },
+    { label: 'Over/Under', key: 'ouPick', options: OPTIONS.overUnder },
+    { label: 'Super Bowl MVP', key: 'mvpPick', options: OPTIONS.mvp },
+    { label: 'Most Receiving Yards', key: 'receivingYardsPick', options: OPTIONS.receivingYards },
+    { label: 'Most Rushing Yards', key: 'rushingYardsPick', options: OPTIONS.rushingYards },
+    { label: 'Bad Bunny beleidigt?', key: 'badBunnyPick', options: OPTIONS.badBunny },
+    { label: 'Warum ich die Patriots liebe', key: 'patriotsLoveReasonPick', options: OPTIONS.patriotsReason }
+  ];
+
   return (
     <div className="space-y-4 animate-fade-up animate-fade-delay-2">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -418,6 +461,47 @@ function Overview({
           <option value="newest">Neueste zuerst</option>
           <option value="name">Name A–Z</option>
         </select>
+      </div>
+
+      <div className="card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-2xl tracking-[0.08em] text-white">Vergleichende Prozentwerte</h3>
+            <p className="text-sm text-steel-400">Welche Tipps wurden wie oft abgegeben?</p>
+          </div>
+          <span className="stat-chip">{total} Teilnehmer</span>
+        </div>
+        <div className="yard-divider" />
+        {total === 0 ? (
+          <p className="text-sm text-steel-400">Noch keine Daten vorhanden.</p>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {groups.map((group) => (
+              <div key={group.key} className="rounded-2xl border border-white/10 bg-patriots-600/20 p-4">
+                <p className="text-xs uppercase tracking-[0.28em] text-steel-400">{group.label}</p>
+                <div className="mt-3 space-y-2">
+                  {group.options.map((option) => {
+                    const count = counts[group.key]?.get(option) ?? 0;
+                    const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+                    return (
+                      <div key={option} className="flex items-center gap-3 text-xs text-steel-200">
+                        <span className="min-w-[160px] flex-1 text-steel-300">{option}</span>
+                        <span className="w-10 text-right font-semibold text-white">{percent}%</span>
+                        <div className="h-2 flex-1 rounded-full border border-white/10 bg-patriots-900/70">
+                          <div
+                            className="h-full rounded-full bg-patriots-400"
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                        <span className="w-7 text-right text-steel-400">{count}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="md:hidden space-y-3">

@@ -59,7 +59,7 @@ Tipp: Wenn mehrere Personen am selben Geraet tippen wollen, nutzt ein neues Inko
 
 Admin-Panel: `http://localhost:3000/admin`
 
-- Login nur mit Passwort **TB12**
+- Login nur mit Passwort **TB12** (fest verdrahtet)
 - Excel Export (.xlsx)
 - CSV Export
 - Delete by ID / Name
