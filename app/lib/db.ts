@@ -26,16 +26,8 @@ export async function ensureDatabase() {
     global.prismaReady = (async () => {
       await prisma.$executeRawUnsafe('PRAGMA foreign_keys = ON;');
       await prisma.$executeRawUnsafe(`
-        CREATE TABLE IF NOT EXISTS "Token" (
-          id TEXT PRIMARY KEY NOT NULL,
-          token TEXT NOT NULL UNIQUE,
-          createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-        );
-      `);
-      await prisma.$executeRawUnsafe(`
         CREATE TABLE IF NOT EXISTS "Submission" (
           id TEXT PRIMARY KEY NOT NULL,
-          tokenId TEXT NOT NULL UNIQUE,
           name TEXT NOT NULL,
           winner TEXT NOT NULL,
           overUnder TEXT NOT NULL,
@@ -44,8 +36,7 @@ export async function ensureDatabase() {
           rushingYards TEXT NOT NULL,
           badBunny TEXT NOT NULL,
           patriotsReason TEXT NOT NULL,
-          createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-          FOREIGN KEY (tokenId) REFERENCES "Token"(id) ON DELETE RESTRICT ON UPDATE CASCADE
+          createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
       `);
     })();

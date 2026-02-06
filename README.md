@@ -1,6 +1,6 @@
-# Super Bowl LX Watchparty Tippspiel (Vercel ready)
+# Super Bowl LX Watchparty Tippspiel (Fixed Link)
 
-Komplett deploybares Tippspiel fuer die Super Bowl LX Watchparty (8. Februar 2026). Jeder Teilnehmer nutzt einen individuellen Token-Link und kann genau eine Abgabe machen. Danach ist der Tippzettel read-only.
+Komplett deploybares Tippspiel fuer die Super Bowl LX Watchparty (8. Februar 2026). **Ein einziger Link** fuer alle Teilnehmer. Jeder Teilnehmer kann **einmal pro Browser** tippen, danach ist der Tippzettel read-only.
 
 ## Highlights
 
@@ -8,9 +8,8 @@ Komplett deploybares Tippspiel fuer die Super Bowl LX Watchparty (8. Februar 202
 - SQLite + Prisma (auto bootstrap auf Vercel)
 - Zod Server-Validation
 - Tabs: Tippen / Gesamtuebersicht (Live-Refetch)
-- Admin-Panel mit Token-Generator, CSV-Export, Reset
-- Single-use Tokens: 409 bei erneutem Submit
-- Optional: Ein Link fuer alle (`/play`), der automatisch Tokens erzeugt
+- Admin-Panel mit CSV-Export & Reset
+- Single link: `https://<dein-deploy>.vercel.app/`
 
 ## Wichtige Eckdaten (hardcoded)
 
@@ -32,13 +31,6 @@ npm run dev
 ```bash
 DATABASE_URL="file:./dev.db"
 ADMIN_PASSWORD="change-me"
-TOKENS_COUNT=20
-```
-
-### Tokens seed
-
-```bash
-npm run seed
 ```
 
 ## Vercel Deployment
@@ -53,29 +45,21 @@ npm run seed
 **Hinweis:** SQLite auf Vercel liegt in `/tmp` (ephemeral). Fuer eine Watchparty reicht das oft, fuer Persistenz besser eine externe DB.
 Das Projekt erstellt die Tabellen automatisch beim ersten Request (kein manuelles `migrate deploy` noetig).
 
-## Ein Link fuer alle (Shared Link)
+## Einziger Link fuer alle Teilnehmer
 
-Statt einzelner Tokens kannst du einfach diesen Link teilen:
+Teile einfach diesen Link:
 
 ```
-https://<dein-deploy>.vercel.app/play
+https://<dein-deploy>.vercel.app/
 ```
 
-Der `/play` Link erzeugt automatisch einen frischen Token fuer jeden Besucher und leitet ihn direkt zum Tippschein weiter.
+Jeder Teilnehmer kann **einmal pro Browser** tippen. Nach Abgabe ist der Tippzettel read-only.
 
-## Admin API
+## Admin
 
-- `POST /api/admin/generate` `{ password, count }`
-- `POST /api/admin/export` `{ password }`
-- `POST /api/admin/reset` `{ password }`
-
-## Single-Use Tokens
-
-Wenn ein Token bereits genutzt wurde, liefert der Server:
-
-- `409 Token bereits verwendet.`
-
-Die UI wechselt auf read-only und zeigt die gespeicherten Tipps.
+- Admin Panel: `https://<dein-deploy>.vercel.app/admin`
+- CSV Export
+- Reset (Notfall)
 
 ## Roster/Depth-Chart Quelle
 

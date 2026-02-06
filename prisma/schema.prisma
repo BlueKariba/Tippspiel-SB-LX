@@ -7,17 +7,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Token {
-  id         String      @id @default(cuid())
-  token      String      @unique
-  createdAt  DateTime    @default(now())
-  submission Submission?
-}
-
 model Submission {
   id              String   @id @default(cuid())
-  tokenId         String   @unique
-  token           Token    @relation(fields: [tokenId], references: [id])
   name            String
   winner          String
   overUnder       String

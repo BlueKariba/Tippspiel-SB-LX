@@ -11,7 +11,6 @@ export type SubmissionWithMeta = SubmissionPayload & {
 };
 
 type Props = {
-  token: string;
   initialSubmission: SubmissionWithMeta | null;
   initialSubmissions: SubmissionWithMeta[];
 };
@@ -29,19 +28,7 @@ const EMPTY_FORM: SubmissionPayload = {
 
 type TabKey = 'pick' | 'overview';
 
-function ClipboardIcon() {
-  return (
-    <svg viewBox="0 0 64 64" className="h-4 w-4" aria-hidden>
-      <path
-        d="M20 12h24v8H20z"
-        fill="currentColor"
-      />
-      <rect x="16" y="18" width="32" height="34" rx="4" ry="4" fill="none" stroke="currentColor" strokeWidth="3" />
-    </svg>
-  );
-}
-
-export default function SubmissionForm({ token, initialSubmission, initialSubmissions }: Props) {
+export default function SubmissionForm({ initialSubmission, initialSubmissions }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<TabKey>('pick');
   const [form, setForm] = useState<SubmissionPayload>(initialSubmission ?? EMPTY_FORM);
@@ -71,14 +58,14 @@ export default function SubmissionForm({ token, initialSubmission, initialSubmis
 
     const payload = { ...form, name: form.name.trim() };
 
-    const res = await fetch(`/t/${token}/submit`, {
+    const res = await fetch('/api/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
 
     if (res.status === 409) {
-      setError('Dieser Token wurde bereits genutzt. Die Abgabe ist gesperrt.');
+      setError('Du hast bereits abgestimmt. Deine Abgabe ist gesperrt.');
       setReadOnly(true);
       setSubmitting(false);
       await refreshSubmissions();
@@ -124,26 +111,9 @@ export default function SubmissionForm({ token, initialSubmission, initialSubmis
             </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-turf-900/80 px-4 py-3 text-right">
-            <p className="text-xs uppercase tracking-[0.3em] text-steel-400">Dein Token</p>
-            <p className="mt-1 font-mono text-sm text-white">{token}</p>
-            <p className="mt-2 text-xs text-steel-500">Abgaben: {totalCount}</p>
-          </div>
-        </div>
-        <div className="relative z-10 mt-6 grid gap-4 md:grid-cols-[1fr_auto_1fr]">
-          <div className="team-card border-patriots-400/30">
-            <span className="team-tag">AFC</span>
-            <p className="team-name">New England Patriots</p>
-            <p className="team-record">Defense-first · Foxborough</p>
-          </div>
-          <div className="flex items-center justify-center">
-            <div className="rounded-full border border-gold-400/30 bg-gold-500/10 px-6 py-2 text-sm font-semibold text-gold-200">
-              VS
-            </div>
-          </div>
-          <div className="team-card border-seahawks-400/30">
-            <span className="team-tag">NFC</span>
-            <p className="team-name">Seattle Seahawks</p>
-            <p className="team-record">Speed on offense · Seattle</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-steel-400">Abgaben</p>
+            <p className="mt-1 text-2xl font-semibold text-white">{totalCount}</p>
+            <p className="mt-1 text-xs text-steel-500">Live seit heute</p>
           </div>
         </div>
       </div>

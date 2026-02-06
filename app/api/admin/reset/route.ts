@@ -21,7 +21,6 @@ export async function POST(request: Request) {
 
   await ensureDatabase();
   await prisma.submission.deleteMany();
-  await prisma.token.deleteMany();
 
   return new NextResponse('Reset abgeschlossen.', { status: 200 });
 }
