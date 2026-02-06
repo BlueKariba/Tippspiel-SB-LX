@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { ensureDatabase, prisma } from '../../lib/db';
 
 export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function GET() {
   await ensureDatabase();
@@ -10,14 +11,14 @@ export async function GET() {
   return NextResponse.json(
     submissions.map((submission) => ({
       id: submission.id,
-      name: submission.name,
-      winner: submission.winner,
-      overUnder: submission.overUnder,
-      mvp: submission.mvp,
-      receivingYards: submission.receivingYards,
-      rushingYards: submission.rushingYards,
-      badBunny: submission.badBunny,
-      patriotsReason: submission.patriotsReason,
+      displayName: submission.displayName,
+      winnerPick: submission.winnerPick,
+      ouPick: submission.ouPick,
+      mvpPick: submission.mvpPick,
+      receivingYardsPick: submission.receivingYardsPick,
+      rushingYardsPick: submission.rushingYardsPick,
+      badBunnyPick: submission.badBunnyPick,
+      patriotsLoveReasonPick: submission.patriotsLoveReasonPick,
       createdAt: submission.createdAt.toISOString()
     }))
   );

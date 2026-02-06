@@ -1,7 +1,8 @@
 export const EVENT = {
-  name: 'Super Bowl LX',
-  date: '8. Februar 2026',
-  teams: 'New England Patriots vs Seattle Seahawks',
+  title: 'Tobis Superbowl Tippspiel',
+  event: 'Super Bowl LX (60)',
+  date: 'Sonntag, 8. Februar 2026',
+  teams: 'New England Patriots vs. Seattle Seahawks',
   overUnder: '45.5'
 };
 
@@ -9,16 +10,16 @@ export const OPTIONS = {
   winner: ['New England Patriots', 'Seattle Seahawks'],
   overUnder: ['Over 45.5', 'Under 45.5'],
   mvp: [
-    'Drake Maye (Patriots, QB)',
-    'Sam Darnold (Seahawks, QB)',
-    'Kenneth Walker III (Seahawks, RB)',
-    'Jaxon Smith-Njigba (Seahawks, WR)',
-    'Cooper Kupp (Seahawks, WR)',
-    'Rashid Shaheed (Seahawks, WR)',
-    'AJ Barner (Seahawks, TE)',
-    'Elijah Arroyo (Seahawks, TE)',
-    'Rhamondre Stevenson (Patriots, RB)',
-    'Kayshon Boutte (Patriots, WR)'
+    'Drake Maye (NE, QB)',
+    'Sam Darnold (SEA, QB)',
+    'Kenneth Walker III (SEA, RB)',
+    'Jaxon Smith-Njigba (SEA, WR)',
+    'Cooper Kupp (SEA, WR)',
+    'Rashid Shaheed (SEA, WR)',
+    'AJ Barner (SEA, TE)',
+    'Elijah Arroyo (SEA, TE)',
+    'Rhamondre Stevenson (NE, RB)',
+    'Kayshon Boutte (NE, WR)'
   ],
   receivingYards: [
     'Jaxon Smith-Njigba (SEA)',
@@ -46,26 +47,26 @@ export const OPTIONS = {
   ],
   badBunny: ['Ja', 'Nein', 'Unklar / nicht passiert'],
   patriotsReason: [
-    'Brady-Ära / Dynasty-Vibes (auch wenn heute anderes Team)',
-    '“Defense wins championships”-Mindset',
-    'Ich liebe Understatement & effizienten Football',
+    'Brady-Ära / Dynasty-Vibes',
+    'Defense wins championships',
+    'Ich mag effizienten, disziplinierten Football',
     'Fan seit Kindheit / Family Tradition',
-    'Ich feiere die Pats-Uniformen & Logo',
-    'Ich bin Team “AFC East Chaos”',
+    'Ich feiere Logo & Uniformen',
+    'Team Understatement statt Hype',
     'Ich mag den Underdog-Arc dieser Saison',
     'Ich bin wegen Drake Maye dabei',
-    'Ich mag das Run-Game (Stevenson/Henderson)',
-    '“Patriot Pride” – einfach Gefühlssache'
+    'Ich liebe Run-Game & Toughness',
+    'Patriot Pride – Gefühlssache'
   ]
 };
 
 export type SubmissionPayload = {
-  name: string;
-  winner: string;
-  overUnder: string;
-  mvp: string;
-  receivingYards: string;
-  rushingYards: string;
-  badBunny: string;
-  patriotsReason: string;
+  displayName: string;
+  winnerPick: string;
+  ouPick: string;
+  mvpPick: string;
+  receivingYardsPick: string;
+  rushingYardsPick: string;
+  badBunnyPick: string;
+  patriotsLoveReasonPick: string;
 };

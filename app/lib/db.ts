@@ -28,15 +28,24 @@ export async function ensureDatabase() {
       await prisma.$executeRawUnsafe(`
         CREATE TABLE IF NOT EXISTS "Submission" (
           id TEXT PRIMARY KEY NOT NULL,
-          name TEXT NOT NULL,
-          winner TEXT NOT NULL,
-          overUnder TEXT NOT NULL,
-          mvp TEXT NOT NULL,
-          receivingYards TEXT NOT NULL,
-          rushingYards TEXT NOT NULL,
-          badBunny TEXT NOT NULL,
-          patriotsReason TEXT NOT NULL,
+          nameNormalized TEXT NOT NULL UNIQUE,
+          displayName TEXT NOT NULL,
+          winnerPick TEXT NOT NULL,
+          ouPick TEXT NOT NULL,
+          mvpPick TEXT NOT NULL,
+          receivingYardsPick TEXT NOT NULL,
+          rushingYardsPick TEXT NOT NULL,
+          badBunnyPick TEXT NOT NULL,
+          patriotsLoveReasonPick TEXT NOT NULL,
           createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+      await prisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS "DeviceLock" (
+          id TEXT PRIMARY KEY NOT NULL,
+          submissionId TEXT NOT NULL UNIQUE,
+          createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (submissionId) REFERENCES "Submission"(id) ON DELETE CASCADE ON UPDATE CASCADE
         );
       `);
     })();

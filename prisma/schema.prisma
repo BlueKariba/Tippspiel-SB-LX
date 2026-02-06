@@ -8,14 +8,23 @@ datasource db {
 }
 
 model Submission {
-  id              String   @id @default(cuid())
-  name            String
-  winner          String
-  overUnder       String
-  mvp             String
-  receivingYards  String
-  rushingYards    String
-  badBunny        String
-  patriotsReason  String
-  createdAt       DateTime @default(now())
+  id                     String     @id
+  nameNormalized         String     @unique
+  displayName            String
+  winnerPick             String
+  ouPick                 String
+  mvpPick                String
+  receivingYardsPick     String
+  rushingYardsPick       String
+  badBunnyPick           String
+  patriotsLoveReasonPick String
+  createdAt              DateTime   @default(now())
+  deviceLock             DeviceLock?
+}
+
+model DeviceLock {
+  id           String   @id
+  submissionId String   @unique
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
 }

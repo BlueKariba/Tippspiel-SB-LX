@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm install
+      - name: Playwright browsers
+        run: npx playwright install --with-deps
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        env:
+          ADMIN_PASSWORD: test-admin
+          DATABASE_URL: file:./test.db
+        run: npm run test
+      - name: Build
+        env:
+          ADMIN_PASSWORD: test-admin
+          DATABASE_URL: file:./test.db
+        run: npm run build

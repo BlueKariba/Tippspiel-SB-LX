@@ -5,38 +5,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        turf: {
-          950: '#06130d',
-          900: '#0b1f17',
-          800: '#0f2c21',
-          700: '#153b2b',
-          600: '#1c4b36',
-          500: '#255c43'
+        patriots: {
+          950: '#050b17',
+          900: '#0b1f39',
+          800: '#11274a',
+          700: '#1b365d',
+          600: '#25406f',
+          500: '#35508c',
+          400: '#c60c30'
         },
-        gold: {
-          500: '#f6d161',
-          400: '#ffd98a',
-          300: '#ffe6b6'
+        silver: {
+          200: '#e2e6ee',
+          300: '#c7ceda',
+          400: '#aeb6c4'
         },
         steel: {
           500: '#9fb3c8',
           400: '#c6d4e5',
           300: '#e4ecf6'
         },
-        patriots: {
-          600: '#0b1f39',
-          500: '#1b365d',
-          400: '#c81f33'
-        },
-        seahawks: {
-          600: '#002244',
-          500: '#0b2f5b',
-          400: '#69be28'
+        turf: {
+          900: '#071024'
         }
       },
       boxShadow: {
-        card: '0 30px 80px -40px rgba(5, 20, 12, 0.7)',
-        glow: '0 0 0 1px rgba(246, 209, 97, 0.2), 0 18px 50px -30px rgba(246, 209, 97, 0.45)'
+        card: '0 30px 80px -40px rgba(5, 9, 20, 0.8)',
+        glow: '0 0 0 1px rgba(198, 12, 48, 0.2), 0 18px 50px -30px rgba(198, 12, 48, 0.45)'
       },
       fontFamily: {
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],

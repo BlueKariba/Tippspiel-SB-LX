@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { cookies } from 'next/headers';
 import SubmissionForm from './components/SubmissionForm';
 import { ensureDatabase, prisma } from './lib/db';
@@ -9,7 +8,7 @@ export default async function HomePage() {
   await ensureDatabase();
 
   const cookieStore = cookies();
-  const submissionId = cookieStore.get('sb_submission_id')?.value;
+  const submissionId = cookieStore.get('sb_party_submission_id')?.value;
   const submission = submissionId
     ? await prisma.submission.findUnique({ where: { id: submissionId } })
     : null;
@@ -23,10 +22,6 @@ export default async function HomePage() {
           initialSubmission={submission ? serializeSubmission(submission) : null}
           initialSubmissions={submissions.map(serializeSubmission)}
         />
-
-        <div className="text-center text-xs text-steel-500">
-          Admin? <Link href="/admin" className="text-gold-300 hover:text-gold-200">Zum Admin-Panel</Link>
-        </div>
       </div>
     </main>
   );
@@ -34,26 +29,26 @@ export default async function HomePage() {
 
 function serializeSubmission(submission: {
   id: string;
-  name: string;
-  winner: string;
-  overUnder: string;
-  mvp: string;
-  receivingYards: string;
-  rushingYards: string;
-  badBunny: string;
-  patriotsReason: string;
+  displayName: string;
+  winnerPick: string;
+  ouPick: string;
+  mvpPick: string;
+  receivingYardsPick: string;
+  rushingYardsPick: string;
+  badBunnyPick: string;
+  patriotsLoveReasonPick: string;
   createdAt: Date;
 }) {
   return {
     id: submission.id,
-    name: submission.name,
-    winner: submission.winner,
-    overUnder: submission.overUnder,
-    mvp: submission.mvp,
-    receivingYards: submission.receivingYards,
-    rushingYards: submission.rushingYards,
-    badBunny: submission.badBunny,
-    patriotsReason: submission.patriotsReason,
+    displayName: submission.displayName,
+    winnerPick: submission.winnerPick,
+    ouPick: submission.ouPick,
+    mvpPick: submission.mvpPick,
+    receivingYardsPick: submission.receivingYardsPick,
+    rushingYardsPick: submission.rushingYardsPick,
+    badBunnyPick: submission.badBunnyPick,
+    patriotsLoveReasonPick: submission.patriotsLoveReasonPick,
     createdAt: submission.createdAt.toISOString()
   };
 }

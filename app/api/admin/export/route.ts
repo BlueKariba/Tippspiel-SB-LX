@@ -1,60 +1,61 @@
 import { NextResponse } from 'next/server';
+import ExcelJS from 'exceljs';
 import { ensureDatabase, prisma } from '../../../lib/db';
+import { isAdminAuthenticated } from '../../../lib/adminAuth';
 
-function requirePassword(password: string | undefined) {
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  if (!adminPassword) {
-    return 'ADMIN_PASSWORD ist nicht gesetzt.';
-  }
-  if (!password || password !== adminPassword) {
-    return 'Ungültiges Admin-Passwort.';
-  }
-  return null;
-}
+export const runtime = 'nodejs';
 
-export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as { password?: string } | null;
-  const error = requirePassword(body?.password);
-  if (error) {
-    return new NextResponse(error, { status: 401 });
+export async function POST() {
+  if (!isAdminAuthenticated()) {
+    return new NextResponse('Unauthorized', { status: 401 });
   }
 
   await ensureDatabase();
   const submissions = await prisma.submission.findMany({ orderBy: { createdAt: 'asc' } });
 
-  const header = [
-    'Name',
-    'Sieger',
-    'Over/Under',
-    'MVP',
-    'ReceivingYards',
-    'RushingYards',
-    'BadBunny',
-    'Patriots-Grund',
-    'Zeit'
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet('Tobis Superbowl Tippspiel');
+
+  sheet.columns = [
+    { header: 'Timestamp', key: 'timestamp', width: 22 },
+    { header: 'Name', key: 'name', width: 22 },
+    { header: 'Sieger', key: 'winner', width: 22 },
+    { header: 'Over/Under', key: 'ou', width: 14 },
+    { header: 'MVP', key: 'mvp', width: 28 },
+    { header: 'Most Receiving Yards', key: 'rec', width: 28 },
+    { header: 'Most Rushing Yards', key: 'rush', width: 26 },
+    { header: 'Bad Bunny beleidigt?', key: 'badbunny', width: 18 },
+    { header: 'Warum ich die Patriots liebe', key: 'reason', width: 32 }
   ];
 
-  const rows = submissions.map((submission) => [
-    submission.name,
-    submission.winner,
-    submission.overUnder,
-    submission.mvp,
-    submission.receivingYards,
-    submission.rushingYards,
-    submission.badBunny,
-    submission.patriotsReason,
-    submission.createdAt.toISOString()
-  ]);
+  sheet.getRow(1).font = { bold: true };
+  sheet.autoFilter = {
+    from: 'A1',
+    to: 'I1'
+  };
 
-  const csv = [header, ...rows]
-    .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(','))
-    .join('\n');
+  submissions.forEach((submission) => {
+    sheet.addRow({
+      timestamp: submission.createdAt.toISOString(),
+      name: submission.displayName,
+      winner: submission.winnerPick,
+      ou: submission.ouPick,
+      mvp: submission.mvpPick,
+      rec: submission.receivingYardsPick,
+      rush: submission.rushingYardsPick,
+      badbunny: submission.badBunnyPick,
+      reason: submission.patriotsLoveReasonPick
+    });
+  });
 
-  return new NextResponse(csv, {
+  const buffer = await workbook.xlsx.writeBuffer();
+  const body = Buffer.from(buffer);
+
+  return new NextResponse(body, {
     status: 200,
     headers: {
-      'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': 'attachment; filename="superbowl-tips.csv"'
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="tobis-superbowl-tippspiel.xlsx"'
     }
   });
 }
